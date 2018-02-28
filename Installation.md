@@ -1,27 +1,42 @@
 ### Dependencies
 
-You will reqiure
+You will reqiure following development packages:
 
-* Gazebo: currently only the newest version compiled from source **(default branch)** has been tested.
-  and its dependencies
-* fcl 0.5 (for DART support). See next section for installation including a patch.
+* Gazebo: currently only the newest version compiled from source (default branch) has been tested.
+* FCL 0.5 (for DART support). See next section for installation including a patch.
 * Assimp
-* libvtk
+* libvtk (recommended libvtk 6)
 * Optional: Bullet, Dart or Simbody if you would like to compile support for it.
 
+For the first two, see the following section to compile from source.
 
-### Required patches
+The other packages can be installed using a packaging system, e.g. using apt
+
+``apt-get install libvtk6-dev libassimp-dev``
+
+If you would like to add support for Dart, make sure to check which version
+is supported by the current gazebo version (default branch). At time of writing,
+this is Dart version 6.
+
+It is recommended to at least offer support for one additional physics engine,
+because if your Gazebo only supports one physics engine (ODE) then most of
+the examles / tutorials in this package won't work or make any sense.
+The easiest is to add support for Bullet (before compilation of Gazebo):
+
+``apt-get install libbullet-dev``
+
+### Source compilation with patches
 
 While the collision framework was developed, a number of issues were found
 which were mostly resolved, except a few that are still open. Until they
 have been resolved, you will need to apply patches to your gazebo source.
 While the framework still works without applying the patches, you may run into
-issues related the following.
+issues related to the following.
 
-#### FCL patch
+#### FCL patch (only required for Dart support)
 
 This collision_benchmark test framework was developed with the fcl branch
-fcl-0.5 (required for DART support in Gazebo).
+fcl-0.5 (required for Dart-6 support in Gazebo).
 An issue found is described in [fcl PR 213](https://github.com/flexible-collision-library/fcl/pull/213).
 To install FCL 0.5 with the patch applied:
 
@@ -42,7 +57,7 @@ make
 make install
 ```
 
-#### Gazebo patches & setup
+#### Gazebo patches, compilation & setup
 
 The following PR's are still open on the Gazebo default branch for the collision benchmark framework.
 While the **patches are not mandatory** for the collision_benchmark framework,
@@ -117,7 +132,8 @@ framework using gzclient, you will need to have the directory
 This is required for generated mesh shapes which have to be written to file
 (because SDF reads meshes from file).
 
-``export GAZEBO_RESOURCE_PATH=${GAZEBO_RESOURCE_PATH}:/tmp/.gazebo/models``
+Also don't forget to add ``<your-install-path>/lib`` to
+your ``LD_LIBRARY_PATH``.
 
 Example setup in your .bashrc:
 
@@ -125,4 +141,5 @@ Example setup in your .bashrc:
 export PATH=${PATH}:<your-install-path>/bin
 export GAZEBO_PLUGIN_PATH=${GAZEBO_PLUGIN_PATH}:<your-install-path>/lib/
 export GAZEBO_RESOURCE_PATH=${GAZEBO_RESOURCE_PATH}:<your-install-path>/share:/tmp/.gazebo/models
+export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:<your-gazebo-install-path>/lib:/<your-install-path>/lib/
 ```
