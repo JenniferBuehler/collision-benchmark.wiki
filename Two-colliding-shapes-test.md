@@ -57,7 +57,7 @@ file on another system.
 
 *Example*
 
-``colliding_shapes_test ode bullet -m coke_can -m beer``
+``./colliding_shapes_test ode bullet -m coke_can -m beer``
 
 (*coke_can* and *beer* are default gazebo models which should be in your
  GAZEBO_MODEL_PATH automatically).
