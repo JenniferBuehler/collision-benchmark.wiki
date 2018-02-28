@@ -1,0 +1,141 @@
+Sometimes we need to see how contact points move when two colliding shapes
+are moved just a little bit. Ideally, the contact points should be quite stable
+in similar configurations of two colliding objects. But this may not always
+be the case ("jumping contact points"). For testing and debugging cases in
+which such contact point jumps happen, it is useful to have
+a visual interface in which the shapes can be moved a small distance,
+in the exact same way, over and over again around the point where the
+contact jump happens.
+For this purpose, the "two colliding shapes" test was developed.
+
+This test only works with the physics engines integrated into Gazebo
+and uses the Gazebo client for visualization.
+
+Note that the dynamics engine is disabled, just as in the static tests, because
+we want to obseve the contact points and not have the models react to
+the collision.
+
+**How the test works**
+
+Two shapes are loaded, one at each end of a "collision bar". The collision
+bar is the axis along which the objects will be moved to test the collision.
+A **slider** can be used to move the objects step-wise towards and apart from each
+other along the collision axis.
+An **"Auto-collide"** function will move the objects along the collision
+bar until at least one of the physics engines used for testing reports a
+collision between the objects.
+
+![Two shapes test](images/Two-shapes-test-cans.png)
+
+The models' **pose can be changed** relative to the collision axis in order
+to find critical collision configurations which happen when the models collide.
+To change the pose of the models, the Gazebo client transformation tools
+can be used.
+Alternatively the additional helper tools in the Gui overlay (the dial
+and the translation buttons), which transform the model along the axis
+perpendicular to the collision axis (this is only a test tool though, so not
+more detail will be provided here).
+
+A **configuration can be saved** an loaded again at a later point (to load,
+use the command line argument ``-c <config-file>``).
+The saved configuration will *not* save the amount the models were
+moved via the axis slider or the auto-collide function, but only the amount
+they were moved around by the user (via the Gazebo client transformation tools).
+Before saving a configuration, it is advised to separate the models to the
+maximum extent using the slider, to get a feeling of which configuration
+will be saved. The configuration saved is the one at which the models are
+separated to the full extent via the collision axis slider.
+
+To load models, the test can use:
+
+- SDF files which contain the model
+- The name of the model (it has to be findable in ``GAZEBO_MODEL_PATH``)
+- Unit shapes: Box, cylinder and sphere
+
+However, only exactly two shapes are supported, regardless what type.
+
+**Starting the test**
+
+First, make sure that ``libcollision_benchmark_test_gui.so`` is in your
+``GAZEBO_PLUGIN_PATH`` environment variable.
+
+To start the test (which is part of the cmake ``tests`` target):
+
+```
+colliding_shapes_test <list of physics engines> -m <Model-1> -m <Model-2>``
+```
+
+the ``-m`` parameter specifies the model, either using *model names* or
+*a file path* to the model SDF file.
+Note that file paths have the limitation that when you save the configuration,
+the absolute path will be saved, so you cannot use the configuration
+file on another system.
+
+*Example*
+
+``colliding_shapes_test ode bullet -m coke_can -m beer``
+
+Alternatively, to load a shape (unit sphere, box or cylinder),
+use the ``-s`` parameter instead:
+
+```
+colliding_shapes_test <list of physics engines> -m <Model-1> -s <shape-name>``
+```
+
+where ``<shape-name>`` can be *sphere, cylinder* or *cube*.
+
+You can specify the models in any order, the only limitation is that it has
+to be exactly two models, regradless whether they are unit shapes or
+models.
+
+*Example*
+
+``colliding_shapes_test ode bullet -m dumpster -s sphere``
+
+The test will bring up Gazebo with the models you specified placed along
+the collision axis.
+It will use the "multiple worlds server" described earlier, each world
+using one of the physics engines you specified.
+You can switch between the worlds and see how the different engines interpret
+the collision situation.
+
+![Two shapes test](images/Two-shapes-dumpster-diff.png)
+*Image: Difference between bullet and ODE*
+
+You may want to set the wireframe view an enable contacts display in
+Gazebo.
+
+Try the "AutoCollide" function and the slider, then switch between the worlds
+to see how they differ in their contact point calculation.
+
+Try to move the shapes around with the Gazebo transformation
+tools (top toolbar).
+
+Note that the **collision axis cannot be moved**. It is not a model in the
+world, it is only displayed as a helping visualization.
+
+Things to try out:
+
+- Using the slider
+- Using the "AutoCollide" function
+- Using the Gazebo client transform tools to change the models pose, then try
+  slider and AutoCollide again
+- Switch between worlds to see the differences
+- Saving a configuration in which the model poses have been changed with the
+  Gazebo transform tools.
+
+**More implementation details**
+
+How the test is loaded up:
+
+1. The two models are loaded and placed *at the origin* (which means
+   poses which they may have in the SDF files are ignored).
+2. The two models are separated along the axis, such that their AABBs do not
+   intersect. Model 2 is moved away from model 1 along the collision axis.
+3. The slider or the "Auto Collide" function can be used to slide
+   model 2 along the axis towards/away from model 1.
+4. The models' pose can be changed and also saved to the configuration.
+
+You can find the main part of the implementation in
+[test/CollidingShapesTestFramework.hh](test/CollidingShapesTestFramework.hh).
+
