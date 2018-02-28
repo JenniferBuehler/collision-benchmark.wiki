@@ -7,7 +7,9 @@ the **"multiple worlds server"**. This server can be used in two ways:
 * Running one world with different engines
 * Running multiple different worlds
 
-The usage of this "multiple worlds server" is discussed below.
+Or also a combination of these (multiple different worlds with different engines).
+
+The usage of this "multiple worlds server" is discussed in the following sections.
 
 ### One world, different engines
 
@@ -128,6 +130,5 @@ Example:
 multiple_worlds_server worlds/rubble.world worlds/empty.world -e bullet ode
 ```
 
-This will load four worlds, twice the rubble world
-and twice the empty world (each once with bullet and once with ODE).
-
+This will load four worlds, twice the rubble world and twice the empty world
+(each once with bullet and once with ODE).

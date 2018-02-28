@@ -7,7 +7,7 @@ You will reqiure
 * fcl 0.5 (for DART support). See next section for installation including a patch.
 * Assimp
 * libvtk
-* Optional: DART or SIMBODY if you would like to compile support for it.
+* Optional: Bullet, Dart or Simbody if you would like to compile support for it.
 
 
 ### Required patches
