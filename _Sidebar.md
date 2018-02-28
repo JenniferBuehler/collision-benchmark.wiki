@@ -1,1 +1,6 @@
-[Home](Home)
+* [Home](Home)
+* [Installation](Installation)
+* [Multiple worlds](Simulating-multiple-worlds)
+* [Physics testing](Physics-engine-testing)
+    * [Static test](Static-test)
+    * [Two colliding shapes](Two-colliding-shapes-test)
