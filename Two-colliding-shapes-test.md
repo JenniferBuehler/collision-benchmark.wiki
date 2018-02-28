@@ -21,30 +21,11 @@ Two shapes are loaded, one at each end of a "collision bar". The collision
 bar is the axis along which the objects will be moved to test the collision.
 A **slider** can be used to move the objects step-wise towards and apart from each
 other along the collision axis.
-An **"Auto-collide"** function will move the objects along the collision
+An **"Auto-collide"** function moves the objects along the collision
 bar until at least one of the physics engines used for testing reports a
 collision between the objects.
 
 ![Two shapes test](images/Two-shapes-test-cans.png)
-
-The models' **pose can be changed** relative to the collision axis in order
-to find critical collision configurations which happen when the models collide.
-To change the pose of the models, the Gazebo client transformation tools
-can be used.
-Alternatively the additional helper tools in the Gui overlay (the dial
-and the translation buttons), which transform the model along the axis
-perpendicular to the collision axis (this is only a test tool though, so not
-more detail will be provided here).
-
-A **configuration can be saved** an loaded again at a later point (to load,
-use the command line argument ``-c <config-file>``).
-The saved configuration will *not* save the amount the models were
-moved via the axis slider or the auto-collide function, but only the amount
-they were moved around by the user (via the Gazebo client transformation tools).
-Before saving a configuration, it is advised to separate the models to the
-maximum extent using the slider, to get a feeling of which configuration
-will be saved. The configuration saved is the one at which the models are
-separated to the full extent via the collision axis slider.
 
 To load models, the test can use:
 
@@ -56,12 +37,10 @@ However, only exactly two shapes are supported, regardless what type.
 
 **Starting the test**
 
-First, make sure that ``libcollision_benchmark_test_gui.so`` is in your
-``GAZEBO_PLUGIN_PATH`` environment variable.
-
 To start the test (which is part of the cmake ``tests`` target):
 
 ```
+cd <collision-benchmark-dir>/build>
 colliding_shapes_test <list of physics engines> -m <Model-1> -m <Model-2>``
 ```
 
@@ -104,6 +83,28 @@ the collision situation.
 
 You may want to set the wireframe view an enable contacts display in
 Gazebo.
+
+**More about the test**
+
+The model's **pose can be changed** relative to the collision axis in order
+to find critical collision configurations which happen when the models collide.
+To change the pose of the models, the Gazebo (gzclient) transformation tools
+can be used.
+Alternatively the additional helper tools in the Gui overlay (the dial
+and the translation buttons) can be used, which transform the model along the
+axis perpendicular to the collision axis (this is only a test tool though,
+so not more detail will be provided here).
+
+A **configuration can be saved** an loaded again at a later point (to load,
+use the command line argument ``-c <config-file>``).
+The saved configuration will *not* save the amount the models were
+moved via the axis slider or the auto-collide function, but only the amount
+they were moved around by the user (via the Gazebo client transformation tools).
+Before saving a configuration, it is advised to separate the models to the
+maximum extent using the slider, to get a feeling of which configuration
+will be saved. The configuration saved is the one at which the models are
+separated to the full extent via the collision axis slider.
+
 
 Try the "AutoCollide" function and the slider, then switch between the worlds
 to see how they differ in their contact point calculation.

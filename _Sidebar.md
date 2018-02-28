@@ -1,6 +1,6 @@
 * [Home](Home)
 * [Installation](Installation)
 * [Multiple worlds server](Simulating-multiple-worlds)
-* [Physics testing](Physics-engine-testing)
+* [Physics testing examples](Physics-engine-testing)
     * [Static test](Static-test)
     * [Two colliding shapes](Two-colliding-shapes-test)

@@ -21,12 +21,13 @@ If the worlds disagree about the collision state, a failure is triggered.
 ![Static test](images/Static-test-spheres.png)
 *Image: An example where the engines disagree. Bullet detects a collision, but ODE doesnt'.*
 
-*Info:* In any static test designed, the multiple worlds loaded can
-use the same, or different physics engines.
+*Info:* There are several static tests which can be found in
+[test/Static_TEST.cc](https://github.com/osrf/collision-benchmark/blob/master/test/Static_TEST.cc).
+In the tests, the multiple worlds loaded may use the same, or different physics engines.
 Option (1): load the same world multiple times with different physics engines, or
-Option (2): load the world multiple times, each time with a different representation
+option (2): load the world multiple times, each time with a different representation
 of the objects (e.g. primitive *vs.* mesh) or
-Option (3): a combination of both.
+option (3): a combination of both. See also [multiple worlds server](Simulating-multiple-worlds).
 
 ### Running the tests
 
@@ -47,10 +48,11 @@ To run the test:
 
 **Specification of output path wiht --output**
 
+You can set a path to which failure cases will be written as *.world* files.
 If you don't specify an output path, world files won't be written to file.
 
 *Note*: If you want to save the result files and then inspect them again with
-gazebo, you may need to add the result directory to your ``GAZEBO_RESOURCE_PATH``
+gazebo, you will have to add the result directory to your ``GAZEBO_RESOURCE_PATH``
 to display the models which contain meshes:
 
 ```
@@ -59,14 +61,16 @@ to display the models which contain meshes:
 
 For example, to run only the particular test named *SpherePrimMesh*
 (for other test names please refer to
- [test/Static_TEST.cc](test/Static_TEST.cc)) and save results to */home/me/test*:
+[test/Static_TEST.cc](https://github.com/osrf/collision-benchmark/blob/master/test/Static_TEST.cc).
+) and save results to */home/me/test*:
 
 ```
 ./static_test --gtest_filter=*SpherePrimMesh* --output /home/me/test
 ```
 
-This will produce a lot of error outputs though, so this particular test is better
-to first inspect in interactive mode as described next.
+This will produce a lot of error outputs though, so before the cause of
+the failures if fixed, it is actually better
+to inspect the failure causes in interactive mode as described next.
 
 **Reminder:** When you display the test results which were saved to file
 in gazebo later (ie. loading the saved *.world* file into gazebo directly),
@@ -90,22 +94,19 @@ run it in interactive mode:
 ./static_test --gtest_filter=*SpherePrimMesh* --interactive
 ```
 
-You should see the start state of the test.
+You should see the start state of the test in gzclient.
 
 Before you start the test, you may want to **enable the displaying of contacts**
-(``View -> Contacts``), because once the test stops due to failure, the
-simulation will be paused (and the contacts will only show once
-the worlds are advanced again, so you won't see the contacts
-until the next test failure).
+(``View -> Contacts``).
 It will also be helpful to **switch on wireframe rendering**
 (``View -> Wireframe``) to see the contacts better.
 
-When you are ready, to start the test, hit ``[Enter]`` in the terminal
-running the test and watch the test.
-If the test stops due to a failure, it will prompt you to hit
+When you are ready to start the test, hit ``[Enter]`` in the terminal
+running the test.
+When the test stops due to a failure, it will prompt you to hit
 ``[Enter]`` again to continue.
 
-Before you continue, you may want to switch between
-the worlds in gzclient and inspect the results and find the reason of failure.
+Before you continue, you may want to switch between the worlds in gzclient
+and inspect the results and find the reason of failure.
 Some information will also have been printed in the terminal about
 the test failure details.
