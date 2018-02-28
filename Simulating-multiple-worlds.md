@@ -48,8 +48,7 @@ Make sure *libcollision_benchmark_gui.so* is in the *GAZEBO_PLUGIN_PATH*.
 You will see the world with the engine with the name which comes first
 in lexicographical order.
 
-
-![Multiple worlds](images/Multiple-worlds-rubble.png)
+[[images/Multiple-worlds-rubble.png|alt=multiple-worlds]]
 
 *Image: Differences in the rubble world in bullet and ODE at the
 same time of simulation*
