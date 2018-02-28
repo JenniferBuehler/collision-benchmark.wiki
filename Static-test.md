@@ -1,10 +1,9 @@
-The "static tests" comprise a number of tests in which the *dynamics
-in the physics engine(s) are disabled*, meaning that the world(s) will not react
-to the physics. However contact points between objects are still computed.
+The "static tests" comprise a number of tests in which the dynamics
+in the physics engine(s) are disabled, meaning that the world(s) will not react
+to the physics (hence the name "static").
+However contact points between objects are still computed.
 The static tests are therefore suitable for testing collision and
 contact properties.
-
-The static tests make use of the **gtest framework**.
 
 The main method of testing implemented so far is the **"AABB intersection test"**
 in which the axis-aligned bounding boxes of two objects are intersected in many
@@ -22,14 +21,14 @@ If the worlds disagree about the collision state, a failure is triggered.
 ![Static test](images/Static-test-spheres.png)
 *Image: An example where the engines disagree. Bullet detects a collision, but ODE doesnt'.*
 
-*Info:* The two-objects-world is loaded multiple times, because states
-of different worlds need to be compared. The multiple worlds loaded can
-use the same, or different physics engines. Option (1): load the same
-world multiple times with different physics engines, or Option (2): load
-the world multiple times, each time with a different representation
-of the objects (e.g. primitive *vs.* mesh) or Option (3): a combination of both.
+*Info:* In any static test designed, the multiple worlds loaded can
+use the same, or different physics engines.
+Option (1): load the same world multiple times with different physics engines, or
+Option (2): load the world multiple times, each time with a different representation
+of the objects (e.g. primitive *vs.* mesh) or
+Option (3): a combination of both.
 
-**Running the tests**
+### Running the tests
 
 The static tests can be run interactively or automated.
 In interactive mode, the test will stop at each failure so you can inspect
@@ -46,40 +45,28 @@ To run the test:
 ./static_test [--interactive] [--output <your-output-path>] [<gtest parameters>]
 ```
 
+**Specification of output path wiht --output**
+
 If you don't specify an output path, world files won't be written to file.
+
+*Note*: If you want to save the result files and then inspect them again with
+gazebo, you may need to add the result directory to your ``GAZEBO_RESOURCE_PATH``
+to display the models which contain meshes:
+
+```
+ export GAZEBO_RESOURCE_PATH=$GAZEBO_RESOURCE_PATH:<your-output-path>
+```
 
 For example, to run only the particular test named *SpherePrimMesh*
 (for other test names please refer to
- [test/Static_TEST.cc](test/Static_TEST.cc)),
-run it in interactive mode, and save world files to */home/me/test/*:
+ [test/Static_TEST.cc](test/Static_TEST.cc)) and save results to */home/me/test*:
 
 ```
-./static_test --gtest_filter=*SpherePrimMesh* --interactive --output /home/me/test
+./static_test --gtest_filter=*SpherePrimMesh* --output /home/me/test
 ```
 
-In interactive mode, gzclient is loaded up as well
-with the world switching GUI interface.
-Then the shell prompts you to hit ``[Enter]``.
-
-You should see the start state of the test. Before you start the test,
-you may want to **enable the displaying of contacts**
-(``View -> Contacts``), because once the test stops due to failure, the
-simulation will be paused (and the contacts will only show once
-the worlds are advanced again, so you won't see the contacts
-until the next test failure).
-It will also be helpful to **switch on wireframe rendering**
-(``View -> Wireframe``)
-to see the contacts better.
-
-When you are ready, to start the test,
-hit ``[Enter]`` in the terminal running the test and watch
-the test.
-If the test stops due to a failure, it will prompt you to hit
-``[Enter]`` again to continue.
-Before you continue, you may want to switch between
-the worlds in gzclient and inspect the results and find the reason of failure.
-Some information will also have been printed in the terminal about
-the test failure details.
+This will produce a lot of error outputs though, so this particular test is better
+to first inspect in interactive mode as described next.
 
 **Reminder:** When you display the test results which were saved to file
 in gazebo later (ie. loading the saved *.world* file into gazebo directly),
@@ -88,5 +75,37 @@ displayed in the state it was in when the test failed.
 The tests also don't use a ground floor, which means the objects will
 be falling in free space if you start gazebo with physics engine enabled and
 in unpaused mode.
-You will also need to add ``<your-output-path>`` to the ``GAZEBO_RESOURCE_PATH``
-in order to be able to display models which contain meshes.
+
+**Interactive mode with --interactive**
+
+In interactive mode, gzclient is loaded up as well, including with the world
+switching GUI interface.
+
+For example, to run only the particular test named *SpherePrimMesh*
+(for other test names please refer to
+ [test/Static_TEST.cc](test/Static_TEST.cc)) and
+run it in interactive mode:
+
+```
+./static_test --gtest_filter=*SpherePrimMesh* --interactive
+```
+
+You should see the start state of the test.
+
+Before you start the test, you may want to **enable the displaying of contacts**
+(``View -> Contacts``), because once the test stops due to failure, the
+simulation will be paused (and the contacts will only show once
+the worlds are advanced again, so you won't see the contacts
+until the next test failure).
+It will also be helpful to **switch on wireframe rendering**
+(``View -> Wireframe``) to see the contacts better.
+
+When you are ready, to start the test, hit ``[Enter]`` in the terminal
+running the test and watch the test.
+If the test stops due to a failure, it will prompt you to hit
+``[Enter]`` again to continue.
+
+Before you continue, you may want to switch between
+the worlds in gzclient and inspect the results and find the reason of failure.
+Some information will also have been printed in the terminal about
+the test failure details.

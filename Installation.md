@@ -100,7 +100,7 @@ Also, if you install gazebo to a custom path, don't forget to add the bin and
 lib directories to the ``PATH`` and ``LD_LIBARY_PATH`` environment variables.
 Example in .bashrc:
 
-```
+```bash
 export PATH=${PATH}:<your-gazebo-install-path>/bin
 export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:<your-gazebo-install-path>/lib
 source <your-gazebo-install-path>/share/gazebo/setup.sh
