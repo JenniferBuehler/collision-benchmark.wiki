@@ -9,3 +9,8 @@ One main idea behind the collision_benchmark API is to compare the output of dif
 The main implementation of the API provided to date uses Gazebo and therefore all physics engines coming with Gazebo are supported. However it is also possible to add other non-gazebo physics engines to the test framework.
 
 The wiki pages include an introduction to the API as well as some tutorials and examples.
+
+Suggested starting points:
+
+* Installation instructions [here](Installation.md)
+* Read about how to use the [multiple worlds server](Simulating-multiple-worlds.md).
