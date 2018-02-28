@@ -20,7 +20,8 @@ the collision.
 Two shapes are loaded, one at each end of a "collision bar". The collision
 bar is the axis along which the objects will be moved to test the collision.
 A **slider** can be used to move the objects step-wise towards and apart from each
-other along the collision axis.
+other along the collision axis (or models can be used step-wise using buttons
+to the left and right of the slider bar).
 An **"Auto-collide"** function moves the objects along the collision
 bar until at least one of the physics engines used for testing reports a
 collision between the objects.
@@ -43,7 +44,7 @@ Run the tests from your build directory:
 cd <collision-benchmark-dir>/build
 ```
 
-Start the test:
+To start the test:
 
 ```
 ./colliding_shapes_test <list of physics engines> -m <Model-1> -m <Model-2>``
@@ -103,34 +104,30 @@ can be used.
 Alternatively the additional helper tools in the Gui overlay (the dial
 and the translation buttons) can be used, which transform the model along the
 axis perpendicular to the collision axis (this is only a test tool though,
-so not more detail will be provided here).
+so not more detail will be provided here).    
+Note that the **collision axis cannot be moved**. It is not a model in the
+world, it is only displayed as a helping visualization.
 
-A **configuration can be saved** an loaded again at a later point (to load,
+A **configuration can be saved** and loaded again at a later point (to load,
 use the command line argument ``-c <config-file>``).
 The saved configuration will *not* save the amount the models were
 moved via the axis slider or the auto-collide function, but only the amount
 they were moved around by the user (via the Gazebo client transformation tools).
+So it should be easy to reproduce the exact same state saved by just sliding
+along the collision axis after re-loading the configuration.    
 Before saving a configuration, it is advised to separate the models to the
 maximum extent using the slider, to get a feeling of which configuration
-will be saved. The configuration saved is the one at which the models are
-separated to the full extent via the collision axis slider.
+will be saved. In other words, the configuration saved is the one at which the
+models are separated to the full extent via the collision axis slider.    
+You can save a configuration using the "Save" button.    
 
 
-Try the "AutoCollide" function and the slider, then switch between the worlds
-to see how they differ in their contact point calculation.
-
-Try to move the shapes around with the Gazebo transformation
-tools (top toolbar).
-
-Note that the **collision axis cannot be moved**. It is not a model in the
-world, it is only displayed as a helping visualization.
-
-Things to try out:
+**Things to try out**
 
 - Using the slider
 - Using the "AutoCollide" function
-- Using the Gazebo client transform tools to change the models pose, then try
-  slider and AutoCollide again
+- Using the Gazebo client transform tools (top tool bar) to change the models
+  pose, then try slider and AutoCollide again
 - Switch between worlds to see the differences
 - Saving a configuration in which the model poses have been changed with the
   Gazebo transform tools.
@@ -142,11 +139,9 @@ How the test is loaded up:
 1. The two models are loaded and placed *at the origin* (which means
    poses which they may have in the SDF files are ignored).
 2. The two models are separated along the axis, such that their AABBs do not
-   intersect. Model 2 is moved away from model 1 along the collision axis.
-3. The slider or the "Auto Collide" function can be used to slide
-   model 2 along the axis towards/away from model 1.
-4. The models' pose can be changed and also saved to the configuration.
+   intersect, and there is a gap between them (at the moment that is a pre-set
+   distance proportional to the model sizes).
+   Model 2 is moved away from model 1 along the collision axis.
 
 You can find the main part of the implementation in
-[test/CollidingShapesTestFramework.hh](test/CollidingShapesTestFramework.hh).
-
+[test/CollidingShapesTestFramework.hh](https://github.com/osrf/collision-benchmark/blob/master/test/CollidingShapesTestFramework.hh).

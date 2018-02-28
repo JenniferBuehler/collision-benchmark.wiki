@@ -27,3 +27,5 @@ Suggested starting points:
   Read more about the [multiple worlds server here](Simulating-multiple-worlds).
 * Read about [automated and semi-automated tests](Physics-engine-testing.md)
   provided with this framework.
+* Check out the [introduction to the API](Introduction-to-the-API)
+* Do the [API Tutorials](API-Tutorials)
