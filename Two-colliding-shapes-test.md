@@ -62,6 +62,16 @@ file on another system.
 (*coke_can* and *beer* are default gazebo models which should be in your
  GAZEBO_MODEL_PATH automatically).
 
+The test will bring up Gazebo with the models you specified placed along
+the collision axis.
+It will use the "multiple worlds server" described earlier, each world
+using one of the physics engines you specified.
+You can switch between the worlds and see how the different engines interpret
+the collision situation.
+
+You may want to set the wireframe view an enable contacts display in
+Gazebo.
+
 Alternatively, to load a shape (unit sphere, box or cylinder),
 use the ``-s`` parameter instead:
 
@@ -79,18 +89,10 @@ models.
 
 ``./colliding_shapes_test ode bullet -m dumpster -s sphere``
 
-The test will bring up Gazebo with the models you specified placed along
-the collision axis.
-It will use the "multiple worlds server" described earlier, each world
-using one of the physics engines you specified.
-You can switch between the worlds and see how the different engines interpret
-the collision situation.
 
 ![Two shapes test](images/Two-shapes-dumpster-diff.png)
 *Image: Difference between bullet and ODE*
 
-You may want to set the wireframe view an enable contacts display in
-Gazebo.
 
 **More about the test**
 
